@@ -1,0 +1,1345 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d09">
+
+  <title>INNERLIGHT | fahrii</title>
+
+  <!-- FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+
+  <!-- LENIS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.11/dist/lenis.css">
+
+  <style>
+    :root {
+      --bg: #080d09;
+      --panel: #101b13;
+      --panel2: #17251a;
+      --green: #9dff65;
+      --green2: #54d936;
+      --text: #eaffdf;
+      --muted: #9aaa99;
+      --border: #416d38;
+
+      --pixel: "Press Start 2P", monospace;
+      --body: "Inter", sans-serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(157,255,101,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157,255,101,.025) 1px, transparent 1px);
+      background-size: 8px 8px;
+      color: var(--text);
+      font-family: var(--body);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 4px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* WELCOME */
+
+    .welcome {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 25px;
+      text-align: center;
+
+      background:
+        radial-gradient(
+          ellipse at center,
+          rgba(83,255,57,.12),
+          transparent 60%
+        ),
+        var(--bg);
+    }
+
+    .welcome-content {
+      max-width: 550px;
+    }
+
+    .logo {
+      width: 85px;
+      height: 85px;
+      margin: 0 auto 30px;
+      border: 3px solid var(--green);
+
+      display: grid;
+      place-items: center;
+
+      font-family: var(--pixel);
+      font-size: 27px;
+      color: var(--green);
+
+      box-shadow: 5px 5px 0 #315b26;
+    }
+
+    .welcome h1 {
+      font-family: var(--pixel);
+      font-size: clamp(20px, 5vw, 35px);
+      line-height: 1.8;
+      letter-spacing: 1px;
+    }
+
+    .welcome h1 span,
+    .hero h2 span,
+    .section-title span {
+      color: var(--green);
+    }
+
+    .welcome p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+      margin: 20px 0 30px;
+    }
+
+    .main-btn {
+      background: var(--green);
+      color: #071006;
+      border: 3px solid #d1ffb7;
+      box-shadow: 5px 5px 0 #315b26;
+
+      padding: 17px 23px;
+      font-family: var(--pixel);
+      font-size: 10px;
+
+      transition: background .2s;
+    }
+
+    .main-btn:hover {
+      background: white;
+    }
+
+    /* DASHBOARD */
+
+    .dashboard {
+      max-width: 1100px;
+      margin: auto;
+      padding: 25px 20px 60px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      padding: 15px 0 25px;
+      border-bottom: 2px dashed var(--border);
+    }
+
+    .brand {
+      font-family: var(--pixel);
+      font-size: 12px;
+      color: var(--green);
+    }
+
+    .profile {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .profile span {
+      color: var(--green);
+      font-weight: 800;
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 45px 0 30px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 10px 13px;
+
+      background: var(--panel2);
+      border: 2px solid var(--border);
+
+      color: var(--green);
+      font-family: var(--pixel);
+      font-size: 8px;
+
+      margin-bottom: 23px;
+    }
+
+    .hero h2 {
+      font-family: var(--pixel);
+      font-size: clamp(17px, 4vw, 26px);
+      line-height: 2;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 14px;
+      max-width: 650px;
+    }
+
+    /* CAROUSEL */
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0 #030604;
+
+      margin: 20px 0 45px;
+      touch-action: pan-y;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform .55s cubic-bezier(.22,.61,.36,1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 390px;
+      position: relative;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background: linear-gradient(
+        transparent 45%,
+        rgba(0,0,0,.85)
+      );
+
+      pointer-events: none;
+    }
+
+    .slide-caption {
+      position: absolute;
+      z-index: 2;
+      bottom: 25px;
+      left: 25px;
+
+      font-family: var(--pixel);
+      font-size: 10px;
+      line-height: 2;
+      color: white;
+      text-shadow: 2px 2px #000;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      transform: translateY(-50%);
+
+      width: 42px;
+      height: 42px;
+
+      border: 2px solid var(--green);
+      background: #09110a;
+      color: var(--green);
+      font-size: 25px;
+    }
+
+    .prev {
+      left: 12px;
+    }
+
+    .next {
+      right: 12px;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      padding: 17px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border: 0;
+      background: #405040;
+      transition: width .3s, background .3s;
+    }
+
+    .dot.active {
+      width: 25px;
+      background: var(--green);
+    }
+
+    /* CONTENT */
+
+    .section-title {
+      font-family: var(--pixel);
+      font-size: 13px;
+      line-height: 2;
+      margin-bottom: 22px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 45px;
+    }
+
+    .card {
+      background: linear-gradient(
+        145deg,
+        #142018,
+        #0c120d
+      );
+
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0 #030604;
+
+      padding: 25px;
+      transform-origin: center;
+      transition: border-color .25s;
+    }
+
+    .card:hover {
+      border-color: var(--green);
+    }
+
+    .card-label {
+      color: var(--green);
+      font-family: var(--pixel);
+      font-size: 8px;
+      line-height: 2;
+      margin-bottom: 17px;
+    }
+
+    .card h3 {
+      font-size: 17px;
+      margin-bottom: 13px;
+    }
+
+    .card p {
+      color: #b4c0b3;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    .reference {
+      color: var(--green) !important;
+      margin-top: 15px;
+      font-size: 11px !important;
+    }
+
+    /* DAILY QUOTE */
+
+    .daily {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      box-shadow: 5px 5px 0 #030604;
+
+      padding: 30px 22px;
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .daily h3 {
+      font-family: var(--pixel);
+      font-size: 11px;
+      line-height: 2;
+      color: var(--green);
+      margin-bottom: 20px;
+    }
+
+    .daily p {
+      color: var(--text);
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .daily button {
+      margin-top: 22px;
+      padding: 13px;
+
+      color: var(--green);
+      border: 2px solid var(--green);
+      background: transparent;
+
+      font-family: var(--pixel);
+      font-size: 8px;
+    }
+
+    .daily button:hover {
+      background: var(--green);
+      color: #071006;
+    }
+
+    /* FOOTER */
+
+    footer {
+      text-align: center;
+      color: #687568;
+      font-size: 11px;
+      line-height: 2;
+
+      padding: 25px 0;
+      border-top: 2px dashed var(--border);
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 650px) {
+      .dashboard {
+        padding: 18px 15px 40px;
+      }
+
+      .slide {
+        height: 260px;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 30px;
+      }
+
+      .profile {
+        font-size: 10px;
+      }
+
+      .slide-caption {
+        font-size: 8px;
+      }
+
+      .brand {
+        font-size: 10px;
+      }
+    }
+
+    /* REDUCE MOTION */
+
+    @media(prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- WELCOME SCREEN -->
+
+  <section class="welcome" id="welcome">
+
+    <div class="welcome-content">
+
+      <div class="logo">I</div>
+
+      <h1>INNER<span>LIGHT</span></h1>
+
+      <p>
+        Tidak semua perjalanan harus terlihat oleh orang lain.
+        Terkadang, perjalanan terbaik adalah perjalanan
+        untuk memperbaiki diri sendiri.
+      </p>
+
+      <button class="main-btn" id="enterBtn">
+        MASUK SEKARANG →
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+
+  <main class="dashboard hidden" id="dashboard">
+
+    <header>
+
+      <div class="brand">INNERLIGHT.</div>
+
+      <div class="profile">
+        WELCOME, <span>FAHRII</span>
+      </div>
+
+    </header>
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+      <div class="tag">YOUR DAILY REMINDER</div>
+
+      <h2>
+        Selamat datang,<br>
+        <span>fahrii.</span>
+      </h2>
+
+      <p>
+        Jadilah pribadi yang lebih baik dari hari kemarin.
+        Tidak harus sempurna, cukup terus berusaha dan
+        jangan berhenti memperbaiki diri.
+      </p>
+
+    </section>
+
+    <!-- PHOTO CAROUSEL -->
+
+    <section class="carousel" id="carousel">
+
+      <div class="slides" id="slides">
+
+        <div class="slide">
+          <img
+            src="https://files.catbox.moe/w16nrn.jpg"
+            alt="Foto pertama"
+          >
+          <div class="slide-caption">
+            Teruslah melangkah.
+          </div>
+        </div>
+
+        <div class="slide">
+          <img
+            src="https://files.catbox.moe/usygg8.jpg"
+            alt="Foto kedua"
+            loading="lazy"
+          >
+          <div class="slide-caption">
+            Percayalah pada proses.
+          </div>
+        </div>
+
+        <div class="slide">
+          <img
+            src="https://files.catbox.moe/c6zw4r.jpg"
+            alt="Foto ketiga"
+            loading="lazy"
+          >
+          <div class="slide-caption">
+            Jangan berhenti bertumbuh.
+          </div>
+        </div>
+
+      </div>
+
+      <button class="carousel-btn prev" id="prevBtn" aria-label="Foto sebelumnya">
+        ‹
+      </button>
+
+      <button class="carousel-btn next" id="nextBtn" aria-label="Foto berikutnya">
+        ›
+      </button>
+
+      <div class="dots" id="dots"></div>
+
+    </section>
+
+    <!-- LIFE MOTIVATION -->
+
+    <h2 class="section-title">
+      Motivasi <span>kehidupan</span>
+    </h2>
+
+    <section class="cards">
+
+      <article class="card">
+
+        <div class="card-label">
+          01 — KONSISTENSI
+        </div>
+
+        <h3>Jangan menyerah.</h3>
+
+        <p>
+          Tidak masalah jika langkahmu kecil.
+          Selama kamu tidak berhenti, kamu tetap
+          sedang bergerak menuju tujuanmu.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-label">
+          02 — KESABARAN
+        </div>
+
+        <h3>Semua punya waktunya.</h3>
+
+        <p>
+          Jangan terlalu sibuk membandingkan perjalananmu
+          dengan orang lain. Fokuslah pada prosesmu sendiri.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-label">
+          03 — PERBAIKAN DIRI
+        </div>
+
+        <h3>Belajar dari kesalahan.</h3>
+
+        <p>
+          Masa lalu adalah pelajaran, bukan tempat
+          untuk terus menetap. Ambil hikmahnya dan
+          teruslah memperbaiki diri.
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-label">
+          04 — KETEGUHAN
+        </div>
+
+        <h3>Tetap kuat.</h3>
+
+        <p>
+          Tidak semua hal berjalan sesuai harapan.
+          Namun, setiap hari adalah kesempatan
+          untuk mencoba kembali.
+        </p>
+
+      </article>
+
+    </section>
+
+    <!-- ISLAMIC MOTIVATION -->
+
+    <h2 class="section-title">
+      Pengingat <span>Islami</span>
+    </h2>
+
+    <section class="cards">
+
+      <article class="card">
+
+        <div class="card-label">
+          HADIS — NIAT
+        </div>
+
+        <h3>Perbaiki niatmu.</h3>
+
+        <p>
+          Sesungguhnya setiap amalan bergantung pada niatnya,
+          dan setiap orang akan mendapatkan sesuai dengan
+          apa yang diniatkannya.
+        </p>
+
+        <p class="reference">
+          HR. Bukhari dan Muslim
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-label">
+          HADIS — MENAHAN AMARAH
+        </div>
+
+        <h3>Kendalikan amarah.</h3>
+
+        <p>
+          Seseorang pernah meminta nasihat kepada Nabi,
+          lalu beliau bersabda: "Jangan marah."
+        </p>
+
+        <p class="reference">
+          HR. Bukhari no. 6116
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-label">
+          HADIS — ILMU
+        </div>
+
+        <h3>Terus mencari ilmu.</h3>
+
+        <p>
+          Barang siapa menempuh jalan untuk mencari ilmu,
+          Allah akan mudahkan baginya jalan menuju surga.
+        </p>
+
+        <p class="reference">
+          HR. Muslim no. 2699
+        </p>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-label">
+          PENGINGAT HARIAN
+        </div>
+
+        <h3>Jangan tinggalkan doa.</h3>
+
+        <p>
+          Teruslah berdoa, berusaha, dan bertawakal.
+          Jangan jadikan kesulitan sebagai alasan
+          untuk menjauh dari Allah.
+        </p>
+
+      </article>
+
+    </section>
+
+    <!-- DAILY QUOTE -->
+
+    <section class="daily">
+
+      <h3>REMINDER FOR TODAY</h3>
+
+      <p id="dailyQuote">
+        "Teruslah berusaha menjadi lebih baik,
+        meskipun tidak ada yang melihat prosesmu."
+      </p>
+
+      <button id="quoteBtn">
+        KATA-KATA LAINNYA ↻
+      </button>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+      INNERLIGHT © 2026 — Created by fahrii
+
+      <br><br>
+
+      Keep growing. Keep believing. Keep improving.
+    </footer>
+
+  </main>
+
+  <!-- ANIMATION SYSTEM -->
+
+  <script type="module">
+
+    import Lenis from
+      "https://cdn.jsdelivr.net/npm/lenis@1.3.11/+esm";
+
+    import { animate, inView } from
+      "https://cdn.jsdelivr.net/npm/motion@12.23.24/+esm";
+
+
+    // =================================
+    // SETTINGS
+    // =================================
+
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+    // =================================
+    // LENIS SMOOTH SCROLL
+    // =================================
+
+    let lenis = null;
+
+    if (!reduceMotion) {
+
+      lenis = new Lenis({
+        autoRaf: false,
+        duration: 1.15,
+        smoothWheel: true,
+        wheelMultiplier: 0.9,
+        touchMultiplier: 1.3,
+        lerp: 0.1
+      });
+
+      if (window.gsap) {
+
+        lenis.on("scroll", () => {
+          ScrollTrigger.update();
+        });
+
+        gsap.ticker.add((time) => {
+          lenis.raf(time * 1000);
+        });
+
+        gsap.ticker.lagSmoothing(0);
+
+      } else {
+
+        function raf(time) {
+          lenis.raf(time);
+          requestAnimationFrame(raf);
+        }
+
+        requestAnimationFrame(raf);
+
+      }
+
+    }
+
+
+    function scrollToTop() {
+
+      if (lenis) {
+        lenis.scrollTo(0, { immediate: true });
+      } else {
+        window.scrollTo(0, 0);
+      }
+
+    }
+
+
+    // =================================
+    // GSAP WELCOME ANIMATION
+    // =================================
+
+    if (window.gsap && !reduceMotion) {
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.timeline()
+
+        .from(".logo", {
+          scale: 0,
+          rotation: -90,
+          opacity: 0,
+          duration: 1,
+          ease: "back.out(1.7)"
+        })
+
+        .from(".welcome h1", {
+          y: 45,
+          opacity: 0,
+          duration: .9,
+          ease: "power3.out"
+        }, "-=.4")
+
+        .from(".welcome p", {
+          y: 25,
+          opacity: 0,
+          duration: .7
+        }, "-=.4")
+
+        .from(".welcome .main-btn", {
+          scale: .8,
+          opacity: 0,
+          duration: .6,
+          ease: "back.out(1.7)"
+        }, "-=.3");
+
+    }
+
+
+    // =================================
+    // ENTER DASHBOARD
+    // =================================
+
+    let entered = false;
+
+    document.getElementById("enterBtn").addEventListener("click", () => {
+
+      if (entered) return;
+      entered = true;
+
+      const welcome = document.getElementById("welcome");
+      const dashboard = document.getElementById("dashboard");
+
+      function showDashboard() {
+
+        welcome.classList.add("hidden");
+        dashboard.classList.remove("hidden");
+
+        scrollToTop();
+
+        animateDashboard();
+
+      }
+
+      if (window.gsap && !reduceMotion) {
+
+        gsap.to(welcome, {
+          opacity: 0,
+          scale: 1.04,
+          duration: .65,
+          ease: "power2.inOut",
+          onComplete: showDashboard
+        });
+
+      } else {
+
+        showDashboard();
+
+      }
+
+    });
+
+
+    // =================================
+    // GSAP DASHBOARD ANIMATION
+    // =================================
+
+    function animateDashboard() {
+
+      if (!window.gsap || reduceMotion) return;
+
+      gsap.from("header", {
+        y: -25,
+        opacity: 0,
+        duration: .7,
+        ease: "power3.out"
+      });
+
+      gsap.from(".hero > *", {
+        y: 30,
+        opacity: 0,
+        duration: .7,
+        stagger: .13,
+        ease: "power3.out"
+      });
+
+      gsap.from(".carousel", {
+        y: 40,
+        opacity: 0,
+        scale: .97,
+        duration: .9,
+        delay: .2,
+        ease: "power3.out"
+      });
+
+      gsap.utils.toArray(
+        ".section-title, .card, .daily"
+      ).forEach((element) => {
+
+        gsap.from(element, {
+          y: 35,
+          opacity: 0,
+          duration: .75,
+          ease: "power3.out",
+
+          scrollTrigger: {
+            trigger: element,
+            start: "top 90%",
+            once: true
+          }
+
+        });
+
+      });
+
+      ScrollTrigger.refresh();
+
+    }
+
+
+    // =================================
+    // MOTION COMPONENT ANIMATIONS
+    // =================================
+
+    if (!reduceMotion) {
+
+      // BUTTONS
+
+      document.querySelectorAll(
+        ".main-btn, .carousel-btn, .daily button"
+      ).forEach((button) => {
+
+        button.addEventListener("pointerenter", () => {
+
+          animate(button, {
+            scale: 1.06
+          }, {
+            duration: .2,
+            easing: "ease-out"
+          });
+
+        });
+
+        button.addEventListener("pointerleave", () => {
+
+          animate(button, {
+            scale: 1
+          }, {
+            duration: .25,
+            easing: "ease-out"
+          });
+
+        });
+
+        button.addEventListener("pointerdown", () => {
+
+          animate(button, {
+            scale: .94
+          }, {
+            duration: .1
+          });
+
+        });
+
+        button.addEventListener("pointerup", () => {
+
+          animate(button, {
+            scale: 1
+          }, {
+            type: "spring",
+            stiffness: 400,
+            damping: 15
+          });
+
+        });
+
+      });
+
+
+      // CARDS
+
+      document.querySelectorAll(".card").forEach((card) => {
+
+        card.addEventListener("pointerenter", () => {
+
+          animate(card, {
+            scale: 1.02
+          }, {
+            type: "spring",
+            stiffness: 300,
+            damping: 20
+          });
+
+        });
+
+        card.addEventListener("pointerleave", () => {
+
+          animate(card, {
+            scale: 1
+          }, {
+            type: "spring",
+            stiffness: 300,
+            damping: 22
+          });
+
+        });
+
+      });
+
+
+      // FLOATING LOGO
+
+      animate(".logo", {
+        y: [0, -7, 0]
+      }, {
+        duration: 3,
+        repeat: Infinity,
+        easing: "ease-in-out"
+      });
+
+
+      // SECTION REVEAL
+
+      inView(".section-title", (element) => {
+
+        animate(element, {
+          opacity: [0, 1],
+          y: [20, 0]
+        }, {
+          duration: .65,
+          easing: "ease-out"
+        });
+
+      });
+
+    }
+
+
+    // =================================
+    // CAROUSEL SYSTEM
+    // =================================
+
+    const slides = document.getElementById("slides");
+    const dotsContainer = document.getElementById("dots");
+    const carousel = document.getElementById("carousel");
+
+    const totalSlides = slides.children.length;
+
+    let currentSlide = 0;
+    let autoSlide = null;
+    let touchStartX = 0;
+
+
+    // CREATE DOTS
+
+    for (let i = 0; i < totalSlides; i++) {
+
+      const dot = document.createElement("button");
+
+      dot.className = "dot" + (i === 0 ? " active" : "");
+
+      dot.setAttribute(
+        "aria-label",
+        "Foto " + (i + 1)
+      );
+
+      dot.addEventListener("click", () => {
+        goToSlide(i);
+      });
+
+      dotsContainer.appendChild(dot);
+
+    }
+
+
+    // UPDATE SLIDE
+
+    function updateSlide() {
+
+      slides.style.transform =
+        `translateX(-${currentSlide * 100}%)`;
+
+      document.querySelectorAll(".dot").forEach((dot, i) => {
+
+        dot.classList.toggle(
+          "active",
+          i === currentSlide
+        );
+
+      });
+
+    }
+
+
+    function goToSlide(index) {
+
+      currentSlide =
+        (index + totalSlides) % totalSlides;
+
+      updateSlide();
+      resetAutoSlide();
+
+    }
+
+
+    function changeSlide(direction) {
+
+      goToSlide(currentSlide + direction);
+
+    }
+
+
+    // AUTO SLIDE
+
+    function startAutoSlide() {
+
+      clearInterval(autoSlide);
+
+      autoSlide = setInterval(() => {
+
+        currentSlide =
+          (currentSlide + 1) % totalSlides;
+
+        updateSlide();
+
+      }, 3000);
+
+    }
+
+
+    function resetAutoSlide() {
+
+      startAutoSlide();
+
+    }
+
+
+    // BUTTONS
+
+    document.getElementById("prevBtn").addEventListener(
+      "click",
+      () => changeSlide(-1)
+    );
+
+    document.getElementById("nextBtn").addEventListener(
+      "click",
+      () => changeSlide(1)
+    );
+
+
+    // MOBILE SWIPE
+
+    carousel.addEventListener("touchstart", (event) => {
+
+      touchStartX = event.changedTouches[0].screenX;
+
+    }, { passive: true });
+
+
+    carousel.addEventListener("touchend", (event) => {
+
+      const difference =
+        touchStartX - event.changedTouches[0].screenX;
+
+      if (Math.abs(difference) > 50) {
+
+        changeSlide(difference > 0 ? 1 : -1);
+
+      }
+
+    }, { passive: true });
+
+
+    // PAUSE ON HOVER
+
+    carousel.addEventListener("mouseenter", () => {
+
+      clearInterval(autoSlide);
+
+    });
+
+    carousel.addEventListener("mouseleave", () => {
+
+      startAutoSlide();
+
+    });
+
+
+    // TAB VISIBILITY
+
+    document.addEventListener("visibilitychange", () => {
+
+      if (document.hidden) {
+
+        clearInterval(autoSlide);
+
+      } else {
+
+        startAutoSlide();
+
+      }
+
+    });
+
+
+    startAutoSlide();
+
+
+    // =================================
+    // DAILY QUOTE
+    // =================================
+
+    const quotes = [
+
+      "Teruslah berusaha menjadi lebih baik, meskipun tidak ada yang melihat prosesmu.",
+
+      "Jangan takut memulai lagi. Kali ini kamu memulai dengan pengalaman.",
+
+      "Ketenangan datang ketika kamu belajar menerima dan tetap berusaha.",
+
+      "Tidak perlu menjadi sempurna. Cukup menjadi lebih baik setiap hari.",
+
+      "Percayalah, setiap usaha baik yang dilakukan dengan ikhlas memiliki nilai."
+
+    ];
+
+    let quoteIndex = 0;
+
+    const quoteElement =
+      document.getElementById("dailyQuote");
+
+
+    document.getElementById("quoteBtn").addEventListener(
+      "click",
+      async () => {
+
+        quoteIndex =
+          (quoteIndex + 1) % quotes.length;
+
+        const nextText = '"' + quotes[quoteIndex] + '"';
+
+        if (reduceMotion) {
+
+          quoteElement.textContent = nextText;
+          return;
+
+        }
+
+        await animate(quoteElement, {
+          opacity: 0,
+          y: 12
+        }, {
+          duration: .2
+        });
+
+        quoteElement.textContent = nextText;
+
+        await animate(quoteElement, {
+          opacity: 1,
+          y: 0
+        }, {
+          duration: .4,
+          easing: "ease-out"
+        });
+
+      }
+    );
+
+  </script>
+
+</body>
+</html>
